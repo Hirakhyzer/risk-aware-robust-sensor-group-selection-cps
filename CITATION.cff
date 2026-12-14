@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+title: "Risk-Aware Robust Sensor Group Selection for Cyber-Physical Systems"
+message: "Cite the repository and the exact commit used in your synthetic experiments."
+type: software
+authors:
+  - family-names: Khyzer
+    given-names: Hira
+repository-code: "https://github.com/Hirakhyzer/risk-aware-robust-sensor-group-selection-cps"
+version: 0.1.0
+date-released: 2026-12-14
+license: MIT
+keywords:
+  - cyber-physical systems
+  - sensor group selection
+  - robust optimization
+  - conditional value-at-risk
+  - Bayesian estimation
+  - correlated outages
