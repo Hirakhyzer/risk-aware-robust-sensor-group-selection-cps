@@ -33,7 +33,7 @@ jobs:
         run: python experiments/run_study.py --verify-exhaustive --samples 300 --output artifacts/ci-study.json
       - name: Validate exported optimization evidence
         run: |
-          python -c "import json; d=json.load(open('artifacts/ci-study.json')); assert len(d['studies'])==9; assert all(len(s['solutions'])==5 and s['exhaustive_crosscheck'] for s in d['studies']); assert all(r['evaluation']['energy_j']<=s['budget_j'] and r['absolute_objective_gap']>=-1e-10 for s in d['studies'] for r in s['solutions'].values())"
+          python -c "import json; d=json.load(open('artifacts/ci-study.json')); assert len(d['studies'])==9; assert all(len(s['solutions'])==5 and s['exhaustive_crosscheck'] for s in d['studies']); assert all(r['evaluation']['energy_j']<=s['budget_j'] and r['absolute_objective_gap']>=-1e-10 for s in d['studies'] for r in s['solutions'].values()); t=d['greedy_trap']['solutions']; assert t['greedy_cvar']['relative_objective_gap']>0.4 and abs(t['local_search_cvar']['relative_objective_gap'])<1e-10"
       - uses: actions/upload-artifact@v4
         with:
           name: synthetic-study-python-${{ matrix.python-version }}

@@ -3,7 +3,7 @@
 import argparse
 import json
 from pathlib import Path
-from robust_sensing.benchmarks import DOMAINS, benchmark
+from robust_sensing.benchmarks import DOMAINS, benchmark, greedy_trap
 from robust_sensing.evaluation import run_study
 
 
@@ -31,8 +31,14 @@ def main():
             print(f"{domain} budget={budget:.2f} exact_CVaR={exact['objective_value']:.6f} "
                   f"greedy_gap={greedy['relative_objective_gap']:.6f} "
                   f"local_gap={local['relative_objective_gap']:.6f}")
+    diagnostic = run_study(greedy_trap(), alpha=args.alpha, samples=args.samples,
+                           seed=args.seed, verify_exhaustive=True)
+    trap = diagnostic["solutions"]
+    print(f"greedy_trap exact_CVaR={trap['exact_cvar']['objective_value']:.6f} "
+          f"greedy_gap={trap['greedy_cvar']['relative_objective_gap']:.6f} "
+          f"local_gap={trap['local_search_cvar']['relative_objective_gap']:.6f}")
     args.output.parent.mkdir(parents=True, exist_ok=True)
-    args.output.write_text(json.dumps({"studies":studies}, indent=2, allow_nan=False)+"\n",
+    args.output.write_text(json.dumps({"studies":studies, "greedy_trap": diagnostic}, indent=2, allow_nan=False)+"\n",
                            encoding="utf-8")
 
 

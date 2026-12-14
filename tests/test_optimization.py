@@ -55,3 +55,17 @@ def test_study_is_reproducible_and_gaps_are_objective_matched():
         assert sol["relative_objective_gap"] >= -1e-12
         if name.startswith("exact_"):
             assert sol["relative_objective_gap"] == 0
+
+
+def test_greedy_trap_has_analytic_nonzero_gap_and_local_exchange_repairs_it():
+    from robust_sensing.benchmarks import greedy_trap
+    m = InformationModel(greedy_trap())
+    exact, greedy, local = [solve(m, "cvar", method)
+                            for method in ("branch_bound", "greedy", "local_search")]
+    assert exact.groups == ("other", "precise")
+    assert greedy.groups == ("cheap", "other")
+    assert exact.value == pytest.approx(2/11)
+    assert greedy.value == pytest.approx(1/6 + 1/11)
+    assert (greedy.value-exact.value)/exact.value == pytest.approx(5/12)
+    assert local.groups == exact.groups
+    assert local.value == exact.value

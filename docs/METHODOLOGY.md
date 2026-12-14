@@ -49,3 +49,7 @@ Default synthetic probabilities: nominal 0.50, coupling shift 0.20, common bus l
 Run the default nine-instance study with --verify-exhaustive. Record commit SHA, Python/NumPy versions, seed, samples, horizon, alpha and budget. Compare equal objectives and inspect mean/worst/CVaR trade-offs, rank degradation, and actual positive heuristic gaps. A zero observed gap does not prove heuristic optimality beyond that instance.
 
 Future work: uncertain realized-model estimation, process noise and filtering, distributionally robust scenario probabilities, scalable mixed-integer relaxations, and held-out scenario generation. These are not implemented in v0.1.
+
+## 7. Analytic optimizer diagnostic
+
+A two-state, identity-dynamics, one-step model with prior covariance I and budget 2.2 includes a cheap state-0 sensor (variance 0.2, cost 0.6), a precise state-0 sensor (variance 0.1, cost 1.1) and a state-1 sensor (variance 0.1, cost 1.1). Singleton groups isolate the optimizer behavior. The cheap sensor has the greatest initial information gain in posterior-trace units per joule. Greedy consequently selects cheap plus other, yielding trace 1/6 + 1/11. Exact selection uses precise plus other, yielding trace 2/11. The relative gap is (1/6 - 1/11)/(2/11) = 5/12, about 41.67%. A one-group exchange recovers the optimum on this constructed instance. It is a diagnostic, not an additional physical domain, and does not prove local search is universally optimal. The CLI exports it separately as greedy_trap.

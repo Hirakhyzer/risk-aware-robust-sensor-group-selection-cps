@@ -83,7 +83,7 @@ Minimize mean, maximum or upper-tail CVaR of the losses subject to the union sen
 | Thermal | Two zones, supply, return |
 | Electrothermal | SOC, voltage, polarization, temperature |
 
-The default experiment runs all three domains at three budgets. It compares three exact risk objectives and two approximate CVaR solvers. The energy quantity is a **synthetic deployment/activation cost proxy**, charged once per selected sensor for the declared observation horizon; it is not measured electrical consumption.
+The default experiment runs all three domains at three budgets, plus an analytic diagnostic in which greedy selection is provably suboptimal and one-group exchange recovers the exact solution. It compares three exact risk objectives and two approximate CVaR solvers. The energy quantity is a **synthetic deployment/activation cost proxy**, charged once per selected sensor for the declared observation horizon; it is not measured electrical consumption.
 
 ## Scientific boundaries
 

@@ -50,3 +50,19 @@ def benchmark(domain="hydraulic", budget_j=3.0, horizon=5):
         Scenario("rare_multi_loss", .05, A + .015*I, (labels[0], labels[-1], "backup_a"), 2.0),
     )
     return Problem(sensors, tuple(groups), scenarios, np.eye(n), horizon, budget_j)
+
+
+def greedy_trap():
+    """Analytic diagnostic instance, deliberately simpler than the domains.
+
+    Cheap sensing of state 0 wins marginal gain per joule at the first step,
+    but uses budget needed for the stronger sensor of the same state.
+    """
+    sensors = (
+        Sensor("cheap", (1, 0), .2, .6),
+        Sensor("precise", (1, 0), .1, 1.1),
+        Sensor("other", (0, 1), .1, 1.1),
+    )
+    groups = tuple(Group(s.name, (s.name,)) for s in sensors)
+    return Problem(sensors, groups, (Scenario("nominal", 1., np.eye(2)),),
+                   np.eye(2), 1, 2.2)
